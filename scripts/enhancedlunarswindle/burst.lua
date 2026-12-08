@@ -38,17 +38,26 @@ function M.DoBurst(owner, damage)
     return hits
 end
 
--- Says one of `lines` QUIP_CHANCE of the time, at most once per QUIP_COOLDOWN.
--- Returns the line said, or nil.
-function M.TryQuip(owner, lines)
+-- True QUIP_CHANCE of the time, at most once per QUIP_COOLDOWN for `owner`
+-- (the cooldown starts when it returns true). Shared by Wortox's burst lines
+-- and the Shadow Reaper's lines: he can't be lunar and shadow at once.
+function M.QuipReady(owner)
     local now = GetTime()
     if owner.enhancedlunarswindle_quiptime ~= nil and now - owner.enhancedlunarswindle_quiptime < M.QUIP_COOLDOWN then
-        return nil
+        return false
     end
-    if owner.components.talker == nil or math.random() >= M.QUIP_CHANCE then
-        return nil
+    if math.random() >= M.QUIP_CHANCE then
+        return false
     end
     owner.enhancedlunarswindle_quiptime = now
+    return true
+end
+
+-- Has owner say one of `lines` when QuipReady allows. Returns the line said, or nil.
+function M.TryQuip(owner, lines)
+    if owner.components.talker == nil or not M.QuipReady(owner) then
+        return nil
+    end
     local line = lines[math.random(#lines)]
     owner.components.talker:Say(line)
     return line

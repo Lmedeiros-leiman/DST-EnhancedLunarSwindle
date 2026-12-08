@@ -36,9 +36,9 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 
 English, with Portuguese (`pt`) for the description and lines. Other locales get English. The description and the Shadow Reaper's lines follow the client's language. The burst lines are spoken by the server, so they follow the server's language, like vanilla character speech.
 
-## Shadow Reaper lines for Wortox
+## Shadow Reaper lines on Shadow Harvester
 
-Vanilla's Shadow Reaper talks to a shadow-aligned wielder: an idle line every 30 s, harvest lines when it reaps, and for Woodie a Lucy line in place of the idle line 30% of the time. The mod gives Wortox the same treatment: 30% of his idle lines come from six of his own. Harvest lines and other characters are unchanged, and the scythe talks no more often than before.
+The Lunar side speaks when a block bursts; the Shadow side gets the same: when Shadow Harvester spends a Soul Echo on a Shadow Reaper splash, the scythe (which already talks to a shadow-aligned wielder in vanilla) says one of six lines. Same 10% chance and 60 s cooldown as the burst lines. It speaks through vanilla's `SayRandomLine`, so its next idle line is pushed back 30 s and it never talks over itself. Vanilla's idle and harvest lines are unchanged.
 
 The scythe networks only a list and line number, and each client looks the text up in its own `STRINGS.VOIDCLOTH_SCYTHE_TALK`, so the mod adds the list on the server and every client before prefabs load, with the same number of lines in each language.
 

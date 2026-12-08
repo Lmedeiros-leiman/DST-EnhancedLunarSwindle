@@ -10,14 +10,14 @@ return {
             "Return to sender, with lunar splendor!",
             "Mine to take, yours to break!",
         },
-        -- Shadow Reaper lines for a Wortox wielding it. Same count in every language.
+        -- The Shadow Reaper, when Shadow Harvester spends a Soul Echo. Same count in every language.
         SCYTHE = {
-            "Ssssso many soulsssss, imp, and all you do is eat them?",
-            "Hop all you like, {mortal}. I reap wherever you land.",
-            "A ssssswindler and a reaper. What a pair we make.",
-            "Your tricksss are cute. My edge is sssssharper.",
-            "Ssssstay with the Queen, and the harvest never ends.",
-            "Don't look at the moon, imp. Look at the ssssshadows.",
+            "Ssssspend the soul, ssssspread the pain!",
+            "One echo, many cutsssss!",
+            "Ssssslice them all, {mortal}!",
+            "Their soulsssss will echo too, soon enough.",
+            "Hop, ssssswing, reap. Again!",
+            "The Queen sssssmiles on this harvest.",
         },
     },
     pt = {
@@ -30,12 +30,12 @@ return {
             "Pra mim o ganho, pra você o estrago!",
         },
         SCYTHE = {
-            "Tantasssss almas, diabrete, e tudo que você faz é comê-las?",
-            "Pule à vontade, {mortal}. Eu ceifo onde você cair.",
-            "Um trapaceiro e um ceifador. Que dupla nóssss formamos.",
-            "Ssseus truques são fofos. Meu fio é mais afiado.",
-            "Fique com a Rainha, e a colheita nunca acaba.",
-            "Não olhe para a lua, diabrete. Olhe para as sssssombras.",
+            "Gasssste a alma, ssssspalhe a dor!",
+            "Um eco, muitossss cortes!",
+            "Corte todosssss, {mortal}!",
+            "Assss almas deles também vão ecoar, logo logo.",
+            "Pula, golpeia, ceifa. De novo!",
+            "A Rainha sssssorri para esta colheita.",
         },
     },
 }

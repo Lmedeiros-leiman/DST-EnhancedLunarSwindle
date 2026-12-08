@@ -181,32 +181,39 @@ local function brightshade(reg, prefab, owner)
     return item
 end
 
--- A Shadow Reaper set up by the mod's postinit; returns it and the lists the
--- vanilla SayRandomLine was called with.
+-- A Shadow Reaper set up by the mod's postinit. Returns it, the splashes the
+-- vanilla DoShadowAoE did, and the lists its SayRandomLine was called with.
 local function scythe(reg)
-    local said = {}
-    local inst = { SayRandomLine = function(_, list) said[#said + 1] = list end }
+    local splashes, said = {}, {}
+    local inst = {
+        DoShadowAoE = function(_, attacker, target) splashes[#splashes + 1] = target end,
+        SayRandomLine = function(_, list, owner) said[#said + 1] = list end,
+    }
     reg.prefabs.voidcloth_scythe(inst)
-    return inst, said
+    return inst, splashes, said
 end
 
-test("Shadow Reaper: Wortox gets his own lines 30% of the time, only in place of overtime lines", function()
+test("Shadow Reaper speaks on a Shadow Harvester splash: 10% chance, 60 s cooldown", function()
     local reg = load_modmain({ scythe_wortox_lines = true }, "pt")
     eq(reg.talk.wortox, require("enhancedlunarswindle/strings").pt.SCYTHE, "list added in the client's language")
-    local inst, said = scythe(reg)
-    local w, woodie = { prefab = "wortox" }, { prefab = "woodie" }
+    local inst, splashes, said = scythe(reg)
+    local w = wortox()
     local real_random = math.random
-    math.random = function() return 0.29 end
-    inst:SayRandomLine(reg.talk.overtime, w)
-    inst:SayRandomLine(reg.talk.onharvest, w)
-    inst:SayRandomLine(reg.talk.overtime, woodie)
-    math.random = function() return 0.3 end
-    inst:SayRandomLine(reg.talk.overtime, w)
+    math.random = function() return 0.1 end
+    inst:DoShadowAoE(w, "t1")
+    eq(#said, 0, "roll 0.1 stays quiet")
+    math.random = function() return 0.09 end
+    inst:DoShadowAoE(w, "t2")
+    eq(said[1], reg.talk.wortox, "roll 0.09 speaks a Wortox line")
+    now = 59.9
+    inst:DoShadowAoE(w, "t3")
+    eq(#said, 1, "inside the cooldown")
+    now = 60
+    inst:DoShadowAoE(w, "t4")
     math.random = real_random
-    eq(said[1], reg.talk.wortox, "wortox, roll 0.29")
-    eq(said[2], reg.talk.onharvest, "harvest lines stay")
-    eq(said[3], reg.talk.overtime, "other characters")
-    eq(said[4], reg.talk.overtime, "wortox, roll 0.3")
+    eq(#said, 2, "after the cooldown")
+    eq(#splashes, 4, "vanilla splash runs every time")
+    eq(splashes[4], "t4", "target passed through")
 end)
 
 test("Shadow Reaper lines off: no new list, no hook", function()

@@ -8,9 +8,11 @@ local SCYTHE_LINES = GetModConfigData("scythe_wortox_lines")
 
 local Strings = AllStrings[GLOBAL.LOC.GetLocaleCode()] or AllStrings.en
 
--- The Shadow Reaper talks to whoever wields it while shadow aligned: an
--- "overtime" line every 30 s, and for Woodie a Lucy line 30% of the time
--- (voidcloth_scythe.lua). This gives Wortox his own set the same way.
+-- Shadow Harvester spends a Soul Echo on each Shadow Reaper hit that splashes
+-- (DoShadowAoE in voidcloth_scythe.lua). The scythe, which already talks to a
+-- shadow-aligned wielder, then speaks one of these lines, with the same chance
+-- and cooldown as Wortox's own burst lines. It speaks through its own
+-- SayRandomLine, which also pushes back its next idle line by 30 s.
 --
 -- The scythe sends only a list number and a line number; each client looks
 -- the text up in its own STRINGS.VOIDCLOTH_SCYTHE_TALK, numbered in pairs()
@@ -23,15 +25,15 @@ if SCYTHE_LINES then
     local talk = GLOBAL.STRINGS.VOIDCLOTH_SCYTHE_TALK
     talk.wortox = Strings.SCYTHE
     AddPrefabPostInit("voidcloth_scythe", function(inst)
-        if not GLOBAL.TheWorld.ismastersim or inst.SayRandomLine == nil then
+        if not GLOBAL.TheWorld.ismastersim or inst.DoShadowAoE == nil then
             return
         end
-        local SayRandomLine = inst.SayRandomLine
-        inst.SayRandomLine = function(inst, str_list, owner)
-            if str_list == talk.overtime and owner ~= nil and owner.prefab == "wortox" and math.random() < 0.3 then
-                str_list = talk.wortox
+        local DoShadowAoE = inst.DoShadowAoE
+        inst.DoShadowAoE = function(inst, attacker, target)
+            DoShadowAoE(inst, attacker, target)
+            if attacker:IsValid() and Burst.QuipReady(attacker) then
+                inst:SayRandomLine(talk.wortox, attacker)
             end
-            return SayRandomLine(inst, str_list, owner)
         end
     end)
 end
