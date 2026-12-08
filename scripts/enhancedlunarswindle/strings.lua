@@ -30,10 +30,10 @@ local S = {
         LUNAR_DESC = "O Fundador Enigmático recompensará sua curiosidade mostrando a você o poder de usar o Capacete de Sombraclara ou a Armadura de Sombraclara. As almas que estiverem esperando para serem libertadas em um Eco da Alma absorverão o dano sofrido e explodirão contra inimigos próximos, fazendo o cronômetro ser zerado.",
         QUIPS = {
             "Bateu em mim? Pois toma assim!",
-            "Um truque, uma troca, e você que se choca!",
-            "Huehue! A lua devolve!",
+            "Uma troca, uma trapaça, e o golpe volta de graça!",
+            "Huehue! A lua revida!",
             "Volta pro remetente, com brilho reluzente!",
-            "Pra mim o ganho, pra você o estrago!",
+            "O ganho é meu, o estrago é seu!",
         },
         SHADOW_QUIPS = {
             "Uma alma eu gasto, e a todos arrasto!",
@@ -41,7 +41,7 @@ local S = {
             "Corta e recorta, a sombra não se importa!",
         },
         SCYTHE = {
-            "Gasssste a alma, ssssspalhe a dor!",
+            "Gasssste a alma, esssspalhe a dor!",
             "Corte todosssss, {mortal}!",
         },
     },
@@ -57,7 +57,7 @@ local S = {
         SHADOW_QUIPS = {
             "¡Un alma gastada, y la horda segada!",
             "¡Ji, ji! ¡Dos por el precio de uno!",
-            "¡Tris, tras, la sombra va detrás!",
+            "¡Zis, zas, y no se levantan más!",
         },
         SCYTHE = {
             "¡Gasssta el alma, essssparce el dolor!",
@@ -114,7 +114,7 @@ local S = {
         SHADOW_QUIPS = {
             "Душа одна, а жатва полна!",
             "Хо-хо! Два по цене одного!",
-            "Чик-чик — и тени в крик!",
+            "Чик-чик — и враг поник!",
         },
         SCYTHE = {
             "Трать душу, с-с-сей боль!",
