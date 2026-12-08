@@ -1,0 +1,225 @@
+-- Tests for the mod, outside the game: lua5.1 tests/run.lua (from the mod root).
+-- Stubs only the game pieces the mod touches.
+package.path = "scripts/?.lua;" .. package.path
+
+local failures, count = 0, 0
+local function test(name, fn)
+    count = count + 1
+    local ok, err = pcall(fn)
+    if not ok then
+        failures = failures + 1
+        print("FAIL " .. name .. ": " .. tostring(err))
+    end
+end
+local function eq(actual, expected, what)
+    if actual ~= expected then
+        error((what or "value") .. ": expected " .. tostring(expected) .. ", got " .. tostring(actual), 2)
+    end
+end
+
+-- World ----------------------------------------------------------------------
+
+local world   -- every entity FindEntities can return
+local pvp = false
+local now = 0
+
+TheNet = { GetPVPEnabled = function() return pvp end }
+GetTime = function() return now end
+TheSim = {
+    FindEntities = function(_, x, y, z, radius, must, cant)
+        local found = {}
+        for _, e in ipairs(world) do
+            local ex, _, ez = e.Transform:GetWorldPosition()
+            local ok = (ex - x) ^ 2 + (ez - z) ^ 2 <= radius * radius
+            for _, t in ipairs(must or {}) do ok = ok and e:HasTag(t) end
+            for _, t in ipairs(cant or {}) do ok = ok and not e:HasTag(t) end
+            if ok then found[#found + 1] = e end
+        end
+        return found
+    end,
+}
+
+local function entity(opts)
+    local e = { tags = {}, components = {}, hits = {} }
+    for _, t in ipairs(opts.tags or {}) do e.tags[t] = true end
+    e.tags._combat = true
+    local x, z = opts.x or 0, opts.z or 0
+    e.Transform = { GetWorldPosition = function() return x, 0, z end }
+    function e:HasTag(t) return self.tags[t] == true end
+    function e:IsValid() return true end
+    e.dead = opts.dead
+    e.ally = opts.ally
+    e.components.combat = {
+        GetAttacked = function(_, attacker, damage, weapon, stimuli, spdamage)
+            e.hits[#e.hits + 1] = { attacker = attacker, damage = damage, planar = spdamage and spdamage.planar }
+        end,
+    }
+    world[#world + 1] = e
+    return e
+end
+
+local function wortox(opts)
+    local w = entity({ tags = { "player" } })
+    w.components.combat.IsValidTarget = function(_, t) return not t.dead end
+    w.components.combat.IsAlly = function(_, t) return t.ally == true end
+    if opts and opts.vs_shadow then
+        w.components.damagetypebonus = { GetBonus = function(_, t) return t:HasTag("shadow_aligned") and opts.vs_shadow or 1 end }
+    end
+    w.said = {}
+    w.components.talker = { Say = function(_, line) w.said[#w.said + 1] = line end }
+    return w
+end
+
+local function reset()
+    world, pvp, now = {}, false, 0
+    package.loaded["enhancedlunarswindle/burst"] = nil
+end
+
+-- Burst ----------------------------------------------------------------------
+
+test("hits enemies in range with planar damage only", function()
+    reset()
+    local Burst = require("enhancedlunarswindle/burst")
+    local w = wortox()
+    local near = entity({ x = 2 })
+    local edge = entity({ x = 3 })
+    local far = entity({ x = 3.1 })
+    eq(Burst.DoBurst(w, 51), 2, "hits")
+    eq(#near.hits, 1, "near hits"); eq(near.hits[1].planar, 51, "planar"); eq(near.hits[1].damage, 0, "physical")
+    eq(near.hits[1].attacker, w, "attacker")
+    eq(#edge.hits, 1, "edge hits")
+    eq(#far.hits, 0, "far hits")
+    eq(#w.hits, 0, "wortox hits himself")
+end)
+
+test("skips what Shadow's splash skips, without PvP", function()
+    reset()
+    local Burst = require("enhancedlunarswindle/burst")
+    local w = wortox()
+    local skipped = {
+        entity({ tags = { "player" } }), entity({ tags = { "wall" } }), entity({ tags = { "companion" } }),
+        entity({ tags = { "decoy" } }), entity({ tags = { "INLIMBO" } }), entity({ tags = { "playerghost" } }),
+        entity({ tags = { "notarget" } }), entity({ ally = true }), entity({ dead = true }),
+    }
+    eq(Burst.DoBurst(w, 51), 0, "hits")
+    for i, e in ipairs(skipped) do eq(#e.hits, 0, "skipped #" .. i) end
+end)
+
+test("with PvP on, players and walls are hit", function()
+    reset()
+    pvp = true
+    local Burst = require("enhancedlunarswindle/burst")
+    local w = wortox()
+    local player = entity({ tags = { "player" } })
+    local wall = entity({ tags = { "wall" } })
+    local companion = entity({ tags = { "companion" } })
+    eq(Burst.DoBurst(w, 51), 2, "hits")
+    eq(#player.hits, 1, "player"); eq(#wall.hits, 1, "wall"); eq(#companion.hits, 0, "companion")
+end)
+
+test("Lunar Swindler's bonus vs shadow aligned scales the burst", function()
+    reset()
+    local Burst = require("enhancedlunarswindle/burst")
+    local w = wortox({ vs_shadow = 1.1 })
+    local shadow = entity({ tags = { "shadow_aligned" } })
+    local plain = entity({})
+    Burst.DoBurst(w, 51)
+    eq(string.format("%.2f", shadow.hits[1].planar), "56.10", "shadow aligned")
+    eq(plain.hits[1].planar, 51, "plain")
+end)
+
+test("quips: 25% chance, then 30 s cooldown", function()
+    reset()
+    local Burst = require("enhancedlunarswindle/burst")
+    local w = wortox()
+    local lines = { "a", "b" }
+    local real_random = math.random
+    local rolls = {}
+    math.random = function(n) local r = table.remove(rolls, 1); return n and r or r end
+    rolls = { 0.25 }
+    eq(Burst.TryQuip(w, lines), nil, "roll 0.25 is outside the 25%")
+    rolls = { 0.24, 2 }
+    eq(Burst.TryQuip(w, lines), "b", "roll 0.24 speaks")
+    now = 29.9; rolls = { 0, 1 }
+    eq(Burst.TryQuip(w, lines), nil, "inside the cooldown")
+    now = 30; rolls = { 0, 1 }
+    eq(Burst.TryQuip(w, lines), "a", "after the cooldown")
+    math.random = real_random
+    eq(#w.said, 2, "lines said")
+end)
+
+-- modmain ----------------------------------------------------------------------
+
+-- Runs modmain.lua with `config` and `locale`; returns what it registered.
+local function load_modmain(config, locale)
+    reset()
+    local reg = { prefabs = {}, gamepostinit = {} }
+    local lunar_skill = { desc = "vanilla" }
+    package.loaded["prefabs/skilltree_defs"] = { SKILLTREE_DEFS = { wortox = { wortox_allegiance_lunar = lunar_skill } } }
+    local env = setmetatable({
+        GetModConfigData = function(k) return config[k] end,
+        AddPrefabPostInit = function(p, fn) reg.prefabs[p] = fn end,
+        AddGamePostInit = function(fn) reg.gamepostinit[#reg.gamepostinit + 1] = fn end,
+        GLOBAL = { LOC = { GetLocaleCode = function() return locale or "en" end }, TheWorld = { ismastersim = true } },
+    }, { __index = _G })
+    local chunk = assert(loadfile("modmain.lua"))
+    setfenv(chunk, env)
+    chunk()
+    for _, fn in ipairs(reg.gamepostinit) do fn() end
+    reg.skill = lunar_skill
+    return reg
+end
+
+local ON = { lunar_burst = true, lunar_burst_damage = 51, lunar_burst_quips = true }
+
+-- An equipped Brightshade item worn by `owner`, set up by the mod's postinit.
+local function brightshade(reg, prefab, owner)
+    local item = { components = { inventoryitem = { owner = owner } }, listeners = {} }
+    function item:ListenForEvent(ev, fn) self.listeners[ev] = fn end
+    reg.prefabs[prefab](item)
+    return item
+end
+
+test("a block on either Brightshade item fires the burst", function()
+    for _, prefab in ipairs({ "armor_lunarplant", "lunarplanthat" }) do
+        local reg = load_modmain({ lunar_burst = true, lunar_burst_damage = 68, lunar_burst_quips = false })
+        local w = wortox()
+        local enemy = entity({ x = 1 })
+        local item = brightshade(reg, prefab, w)
+        item.listeners.damageresisted(item, {})
+        eq(#enemy.hits, 1, prefab .. " hits"); eq(enemy.hits[1].planar, 68, prefab .. " damage")
+        eq(#w.said, 0, prefab .. " quips off")
+    end
+end)
+
+test("burst off: nothing registered, vanilla description", function()
+    local reg = load_modmain({ lunar_burst = false, lunar_burst_damage = 51, lunar_burst_quips = true })
+    eq(next(reg.prefabs), nil, "prefab postinits")
+    eq(reg.skill.desc, "vanilla", "desc")
+end)
+
+test("description names the configured damage, in the client's language", function()
+    local en = load_modmain(ON, "en")
+    assert(en.skill.desc:find("deals 51 planar damage", 1, true), en.skill.desc)
+    local pt = load_modmain({ lunar_burst = true, lunar_burst_damage = 34, lunar_burst_quips = true }, "pt")
+    assert(pt.skill.desc:find("causa 34 de dano planar", 1, true), pt.skill.desc)
+    local fr = load_modmain(ON, "fr")
+    assert(fr.skill.desc:find("deals 51 planar damage", 1, true), "unknown locale falls back to English")
+end)
+
+test("no quip when the burst hits nothing", function()
+    local reg = load_modmain(ON)
+    local w = wortox()
+    local item = brightshade(reg, "armor_lunarplant", w)
+    local real_random = math.random
+    math.random = function(n) return n and 1 or 0 end
+    item.listeners.damageresisted(item, {})
+    eq(#w.said, 0, "no targets")
+    entity({ x = 1 })
+    item.listeners.damageresisted(item, {})
+    math.random = real_random
+    eq(#w.said, 1, "one target")
+end)
+
+print(string.format("%d tests, %d failed", count, failures))
+os.exit(failures == 0 and 0 or 1)

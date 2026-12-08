@@ -1,0 +1,57 @@
+# Enhanced Lunar Swindle: spec
+
+## Why
+
+Wortox's two affinities pay the same cost per trigger: one free Soul Hop from a Soul Echo (`TryToPortalHop(1, false)`), so at most one per hop, or two with Reverberation. They pay out very differently:
+
+- **Shadow Harvester** splashes each Shadow Reaper hit to every enemy within 2.5 of the target (`voidcloth_scythe.lua`). Weapon AOE stands in for skill points Wortox would otherwise spend on Soul Pierce or Soul Decoys.
+- **Lunar Swindler** blocks one incoming hit while wearing a Brightshade Helm or Armor (`SetupLunarResists` in `skilltree_wortox.lua`). Wortox can already teleport out of hits, so it replaces nothing.
+
+This mod gives Lunar a payoff for the same cost and leaves Shadow alone.
+
+## Lunar burst (v0.1)
+
+Every hit Lunar Swindler blocks releases a burst around Wortox.
+
+| | Value | Why |
+|---|---|---|
+| Trigger | The `damageresisted` event on `armor_lunarplant` or `lunarplanthat`, pushed after each vanilla block | The cost, the gear requirement and the once-per-hit limit stay vanilla (the inventory stops at the first item that resists) |
+| Area | Radius 3 around Wortox | Shadow centers on its target; here the enemies come to Wortox |
+| Damage | 51 planar to each target (`wilson_attack * 1.5`, like Soul Decoy III's explosion), times Wortox's damage type bonus (Lunar Swindler's 1.1× vs shadow aligned) | Fires only when an enemy chooses to hit him, so a little above a Shadow Reaper splash (about 38 physical + 18 planar) |
+| Targets | Shadow's splash rules: `_combat`, not `INLIMBO`, `playerghost`, `FX`, `NOCLICK`, `DECOR`, `notarget`, `companion`, `decoy`; also not `player` or `wall` unless PvP is on; never allies or dead targets | Same behavior as Shadow, including nearby neutral mobs |
+| Non-combat blocks | The burst fires on them too (quake and hail debris, cave-ins, traps, rock trees: Klei's `LunarResists`) | Harmless, costs the same echo, and filtering needs a copy of Klei's list |
+| Lines | When the burst hits something: 25% chance, at most once per 30 s, Wortox says one of five rhymes | Flavor without spam |
+| Skill text | The Lunar Swindler description gains the burst and its damage | Patched on the skill definition after the game starts, so translations of other skills stay intact |
+
+### Options
+
+| Option | Values | Default |
+|---|---|---|
+| `lunar_burst` | on / off (off: the mod changes nothing) | on |
+| `lunar_burst_damage` | 34 / 51 / 68 (1×, 1.5×, 2× `wilson_attack`) | 51 |
+| `lunar_burst_quips` | on / off | on |
+
+### Languages
+
+English, with Portuguese (`pt`) for the description and lines. Other locales get English. The description follows the client's language. The lines are spoken by the server, so they follow the server's language, like vanilla character speech.
+
+## Later (off by default when they come)
+
+- **Soul Compression:** Soul Jars hold 80 souls and add +10 to the soul cap with Overflowing Greed.
+- **Soul refund on block:** needs a cap first: with Reverberation, one hop (1 soul) gives two echoes, so two blocked hits would refund 2 souls and farm them off weak mobs.
+
+## Links
+
+None. The mod depends only on the vanilla game.
+
+## Tests
+
+`lua5.1 tests/run.lua` runs the burst and `modmain.lua` against stubs of the game pieces they touch: range, target rules with and without PvP, the damage type bonus, the quip chance and cooldown, both Brightshade items, the options, and the description in English, Portuguese and an unknown locale.
+
+## Releases
+
+- `version` in `modinfo.lua` is the only version. Bump it before every upload, test uploads included.
+- `workshop.ids` holds the `test` and `live` Workshop item ids.
+- `tools/pack.sh` builds `build/enhanced-lunar-swindle/` from a clean, tested tree. After uploading it, `tools/pack.sh --record test|live` adds the upload to `releases.txt`; a live record also tags the commit `v<version>`.
+- `releases.txt` lists every upload, newest last; the newest line per channel is what that item has.
+- `tools/status.sh` checks the ledger against Steam (`GetPublishedFileDetails`): it flags an upload newer than its record, and shipped files changed without a version bump.
