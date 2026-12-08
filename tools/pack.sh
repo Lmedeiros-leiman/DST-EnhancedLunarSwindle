@@ -26,9 +26,15 @@ if [[ ${1:-} == --record ]]; then
     if grep -qE "^[^#].*\| $channel +\| $version +\|" releases.txt; then
         die "$version is already recorded on $channel"
     fi
+    if [[ $channel == live ]] && git rev-parse -q --verify "refs/tags/v$version" > /dev/null; then
+        die "tag v$version already exists"
+    fi
     printf '%s | %-7s | %-7s | %s | %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$channel" "$version" "$pack_commit" "$id" >> releases.txt
     echo "recorded $version on $channel ($id); commit releases.txt"
-    if [[ $channel == live ]]; then echo "push the tag: git push origin v$version"; fi
+    if [[ $channel == live ]]; then
+        git tag "v$version" "$pack_commit"
+        echo "tagged v$version; push it: git push origin v$version"
+    fi
     exit 0
 fi
 
