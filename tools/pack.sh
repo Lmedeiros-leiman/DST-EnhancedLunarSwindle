@@ -17,9 +17,9 @@ version=$(sed -n 's/^version = "\(.*\)"$/\1/p' modinfo.lua)
 if [[ ${1:-} == --record ]]; then
     channel=${2:-}
     [[ $channel == test || $channel == live ]] || die "usage: pack.sh --record test|live"
-    [[ -f $OUT/.pack ]] || die "no build to record (run tools/pack.sh first)"
+    [[ -f $OUT.pack ]] || die "no build to record (run tools/pack.sh first)"
     # shellcheck disable=SC1091
-    . "$OUT/.pack"   # pack_version, pack_commit
+    . "$OUT.pack"   # pack_version, pack_commit
     [[ $pack_version == "$version" ]] || die "build is $pack_version, modinfo.lua says $version: rebuild"
     id=$(sed -n "s/^$channel=\([0-9]*\)$/\1/p" workshop.ids)
     [[ -n $id ]] || die "no $channel item id in workshop.ids"
@@ -40,6 +40,6 @@ rm -rf "$OUT"
 mkdir -p "$OUT"
 cp -r modinfo.lua modmain.lua scripts "$OUT/"
 for f in modicon.tex modicon.xml; do [[ -f $f ]] && cp "$f" "$OUT/"; done
-printf 'pack_version=%s\npack_commit=%s\n' "$version" "$(git rev-parse --short HEAD)" > "$OUT/.pack"
+printf 'pack_version=%s\npack_commit=%s\n' "$version" "$(git rev-parse --short HEAD)" > "$OUT.pack"
 echo "built $OUT ($version, $(git rev-parse --short HEAD))"
-echo "upload that folder (without .pack) to the test or live item in workshop.ids, then: tools/pack.sh --record test|live"
+echo "upload that folder to the test or live item in workshop.ids, then: tools/pack.sh --record test|live"
