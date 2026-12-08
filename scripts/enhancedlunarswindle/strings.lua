@@ -10,6 +10,14 @@ return {
             "Return to sender, with lunar splendor!",
             "Mine to take, yours to break!",
         },
+        -- Wortox, when Shadow Harvester spends a Soul Echo.
+        SHADOW_QUIPS = {
+            "One soul to spend, and many to end!",
+            "Hyuyu! Two for the price of one!",
+            "A reap, a sweep, and down in a heap!",
+            "Snip, snap, the shadows clap!",
+            "Harvest time! Isn't it sublime?",
+        },
         -- The Shadow Reaper, when Shadow Harvester spends a Soul Echo. Same count in every language.
         SCYTHE = {
             "Ssssspend the soul, ssssspread the pain!",
@@ -28,6 +36,13 @@ return {
             "Hyuyu! A lua devolve!",
             "Volta pro remetente, com brilho reluzente!",
             "Pra mim o ganho, pra você o estrago!",
+        },
+        SHADOW_QUIPS = {
+            "Uma alma eu gasto, e a todos arrasto!",
+            "Hyuyu! Dois pelo preço de um!",
+            "Uma ceifada, e a turma deitada!",
+            "Corta e recorta, a sombra não se importa!",
+            "Hora da colheita! Que coisa perfeita!",
         },
         SCYTHE = {
             "Gasssste a alma, ssssspalhe a dor!",

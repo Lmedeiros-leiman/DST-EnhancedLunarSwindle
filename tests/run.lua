@@ -193,25 +193,29 @@ local function scythe(reg)
     return inst, splashes, said
 end
 
-test("Shadow Reaper speaks on a Shadow Harvester splash: 10% chance, 60 s cooldown", function()
+test("Shadow Harvester splash: 10% chance, 60 s cooldown, Wortox or the scythe speaks", function()
     local reg = load_modmain({ scythe_wortox_lines = true }, "pt")
-    eq(reg.talk.wortox, require("enhancedlunarswindle/strings").pt.SCYTHE, "list added in the client's language")
+    local pt = require("enhancedlunarswindle/strings").pt
+    eq(reg.talk.wortox, pt.SCYTHE, "scythe list added in the client's language")
     local inst, splashes, said = scythe(reg)
     local w = wortox()
     local real_random = math.random
-    math.random = function() return 0.1 end
+    local rolls = {}
+    math.random = function(n) local r = table.remove(rolls, 1); return n and r or r end
+    rolls = { 0.1 }
     inst:DoShadowAoE(w, "t1")
-    eq(#said, 0, "roll 0.1 stays quiet")
-    math.random = function() return 0.09 end
+    eq(#said + #w.said, 0, "roll 0.1 stays quiet")
+    rolls = { 0.09, 0.49, 2 }
     inst:DoShadowAoE(w, "t2")
-    eq(said[1], reg.talk.wortox, "roll 0.09 speaks a Wortox line")
-    now = 59.9
+    eq(w.said[1], pt.SHADOW_QUIPS[2], "speaker roll 0.49: Wortox")
+    now = 59.9; rolls = { 0, 0 }
     inst:DoShadowAoE(w, "t3")
-    eq(#said, 1, "inside the cooldown")
-    now = 60
+    eq(#said + #w.said, 1, "inside the cooldown")
+    now = 60; rolls = { 0.09, 0.5 }
     inst:DoShadowAoE(w, "t4")
     math.random = real_random
-    eq(#said, 2, "after the cooldown")
+    eq(said[1], reg.talk.wortox, "speaker roll 0.5: the scythe")
+    eq(#w.said, 1, "Wortox spoke once")
     eq(#splashes, 4, "vanilla splash runs every time")
     eq(splashes[4], "t4", "target passed through")
 end)

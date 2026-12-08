@@ -9,9 +9,10 @@ local SCYTHE_LINES = GetModConfigData("scythe_wortox_lines")
 local Strings = AllStrings[GLOBAL.LOC.GetLocaleCode()] or AllStrings.en
 
 -- Shadow Harvester spends a Soul Echo on each Shadow Reaper hit that splashes
--- (DoShadowAoE in voidcloth_scythe.lua). The scythe, which already talks to a
--- shadow-aligned wielder, then speaks one of these lines, with the same chance
--- and cooldown as Wortox's own burst lines. It speaks through its own
+-- (DoShadowAoE in voidcloth_scythe.lua). Then, with the same chance and
+-- cooldown as the burst lines, either Wortox says one of his shadow rhymes or
+-- the scythe (which already talks to a shadow-aligned wielder in vanilla) says
+-- one of its lines, half the time each. The scythe speaks through its own
 -- SayRandomLine, which also pushes back its next idle line by 30 s.
 --
 -- The scythe sends only a list number and a line number; each client looks
@@ -32,7 +33,11 @@ if SCYTHE_LINES then
         inst.DoShadowAoE = function(inst, attacker, target)
             DoShadowAoE(inst, attacker, target)
             if attacker:IsValid() and Burst.QuipReady(attacker) then
-                inst:SayRandomLine(talk.wortox, attacker)
+                if attacker.components.talker ~= nil and math.random() < 0.5 then
+                    Burst.SayLine(attacker, Strings.SHADOW_QUIPS)
+                else
+                    inst:SayRandomLine(talk.wortox, attacker)
+                end
             end
         end
     end)

@@ -53,14 +53,22 @@ function M.QuipReady(owner)
     return true
 end
 
--- Has owner say one of `lines` when QuipReady allows. Returns the line said, or nil.
-function M.TryQuip(owner, lines)
-    if owner.components.talker == nil or not M.QuipReady(owner) then
+-- Has owner say one of `lines`. Returns the line said, or nil without a talker.
+function M.SayLine(owner, lines)
+    if owner.components.talker == nil then
         return nil
     end
     local line = lines[math.random(#lines)]
     owner.components.talker:Say(line)
     return line
+end
+
+-- Has owner say one of `lines` when QuipReady allows. Returns the line said, or nil.
+function M.TryQuip(owner, lines)
+    if owner.components.talker == nil or not M.QuipReady(owner) then
+        return nil
+    end
+    return M.SayLine(owner, lines)
 end
 
 return M

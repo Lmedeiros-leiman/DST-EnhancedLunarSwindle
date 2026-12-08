@@ -41,5 +41,5 @@ configuration_options = {
         default = 51,
     },
     toggle("lunar_burst_quips", "Lunar burst lines", "Wortox sometimes rhymes when the burst hits."),
-    toggle("scythe_wortox_lines", "Shadow Reaper lines", "The Shadow Reaper sometimes speaks when Shadow Harvester spends a Soul Echo."),
+    toggle("scythe_wortox_lines", "Shadow Harvester lines", "When Shadow Harvester spends a Soul Echo, Wortox or the Shadow Reaper sometimes says a line."),
 }
