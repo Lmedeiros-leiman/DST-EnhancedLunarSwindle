@@ -248,10 +248,14 @@ test("a block on either Brightshade item fires the burst", function()
     end
 end)
 
-test("burst off: nothing registered, vanilla description", function()
-    local reg = load_modmain({ lunar_burst = false, lunar_burst_damage = 51, lunar_burst_quips = true })
-    eq(next(reg.prefabs), nil, "prefab postinits")
+test("burst off: no Brightshade hooks, vanilla description; Shadow Harvester lines keep their own option", function()
+    local reg = load_modmain({ lunar_burst = false, lunar_burst_damage = 51, lunar_burst_quips = true, scythe_wortox_lines = true })
+    eq(reg.prefabs.armor_lunarplant, nil, "armor hook")
+    eq(reg.prefabs.lunarplanthat, nil, "helm hook")
     eq(reg.skill.desc, "vanilla", "desc")
+    assert(reg.prefabs.voidcloth_scythe ~= nil, "scythe lines still on")
+    local off = load_modmain({ lunar_burst = false, lunar_burst_damage = 51, lunar_burst_quips = true, scythe_wortox_lines = false })
+    eq(next(off.prefabs), nil, "both off: nothing registered")
 end)
 
 test("description adds the burst, in the client's language", function()

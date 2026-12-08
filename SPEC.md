@@ -27,7 +27,7 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 
 | Option | Values | Default |
 |---|---|---|
-| `lunar_burst` | on / off (off: the mod changes nothing) | on |
+| `lunar_burst` | on / off (off: no burst, burst lines or description change; the Shadow Harvester lines have their own option) | on |
 | `lunar_burst_damage` | 34 / 51 / 68 (1×, 1.5×, 2× `wilson_attack`) | 51 |
 | `lunar_burst_quips` | on / off | on |
 | `scythe_wortox_lines` | on / off | on |
