@@ -3,8 +3,8 @@
 local M = {}
 
 M.RADIUS = 3
-M.QUIP_CHANCE = 0.25
-M.QUIP_COOLDOWN = 30 -- seconds
+M.QUIP_CHANCE = 0.1
+M.QUIP_COOLDOWN = 60 -- seconds
 
 -- Same targets as Shadow Harvester's Shadow Reaper splash: no players or walls
 -- unless PvP is on, and never ghosts, companions or decoys.

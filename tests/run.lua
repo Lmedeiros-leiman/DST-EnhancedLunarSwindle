@@ -128,7 +128,7 @@ test("Lunar Swindler's bonus vs shadow aligned scales the burst", function()
     eq(plain.hits[1].planar, 51, "plain")
 end)
 
-test("quips: 25% chance, then 30 s cooldown", function()
+test("quips: 10% chance, then 60 s cooldown", function()
     reset()
     local Burst = require("enhancedlunarswindle/burst")
     local w = wortox()
@@ -136,13 +136,13 @@ test("quips: 25% chance, then 30 s cooldown", function()
     local real_random = math.random
     local rolls = {}
     math.random = function(n) local r = table.remove(rolls, 1); return n and r or r end
-    rolls = { 0.25 }
-    eq(Burst.TryQuip(w, lines), nil, "roll 0.25 is outside the 25%")
-    rolls = { 0.24, 2 }
-    eq(Burst.TryQuip(w, lines), "b", "roll 0.24 speaks")
-    now = 29.9; rolls = { 0, 1 }
+    rolls = { 0.1 }
+    eq(Burst.TryQuip(w, lines), nil, "roll 0.1 is outside the 10%")
+    rolls = { 0.09, 2 }
+    eq(Burst.TryQuip(w, lines), "b", "roll 0.09 speaks")
+    now = 59.9; rolls = { 0, 1 }
     eq(Burst.TryQuip(w, lines), nil, "inside the cooldown")
-    now = 30; rolls = { 0, 1 }
+    now = 60; rolls = { 0, 1 }
     eq(Burst.TryQuip(w, lines), "a", "after the cooldown")
     math.random = real_random
     eq(#w.said, 2, "lines said")
