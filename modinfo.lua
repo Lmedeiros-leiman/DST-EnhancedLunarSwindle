@@ -40,6 +40,7 @@ configuration_options = {
         },
         default = 51,
     },
+    toggle("lunar_burst_souls", "Burst grows with souls", "With Covetous Collector, the burst grows with held souls like Wortox's other soul damage: up to 1.25x at 100 souls."),
     toggle("lunar_burst_quips", "Lunar burst lines", "Wortox sometimes rhymes when the burst hits."),
     toggle("scythe_wortox_lines", "Shadow Harvester lines", "When Shadow Harvester spends a Soul Echo, Wortox or the Shadow Reaper sometimes says a line."),
 }

@@ -1,5 +1,5 @@
 -- The lunar burst: planar damage around Wortox when Lunar Swindler blocks a hit.
--- Runs on the server only. Uses the game globals TheSim, TheNet and GetTime.
+-- Runs on the server only. Uses the game globals TheSim, TheNet, GetTime and TUNING.
 local M = {}
 
 M.RADIUS = 3
@@ -36,6 +36,20 @@ function M.DoBurst(owner, damage)
         end
     end
     return hits
+end
+
+-- `damage` scaled the way Covetous Collector scales Wortox's other soul damage
+-- (Soul Pierce, Soul Decoy thorns and explosion in wortox.lua): with the skill,
+-- up to SOUL_DAMAGE_SOULS_BONUS_MULT (1.25x) at SOUL_DAMAGE_MAX_SOULS (100)
+-- held souls, counting the ones in Soul Jars (owner.soulcount).
+function M.SoulScaledDamage(owner, damage)
+    local skills = owner.components.skilltreeupdater
+    if skills == nil or not skills:IsActivated("wortox_souljar_3") then
+        return damage
+    end
+    local T = TUNING.SKILLS.WORTOX
+    local percent = math.min(owner.soulcount or 0, T.SOUL_DAMAGE_MAX_SOULS) / T.SOUL_DAMAGE_MAX_SOULS
+    return damage * (1 + (T.SOUL_DAMAGE_SOULS_BONUS_MULT - 1) * percent)
 end
 
 -- True QUIP_CHANCE of the time, at most once per QUIP_COOLDOWN for `owner`

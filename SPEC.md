@@ -18,6 +18,7 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 | Trigger | The `damageresisted` event on `armor_lunarplant` or `lunarplanthat`, pushed after each vanilla block | The cost, the gear requirement and the once-per-hit limit stay vanilla (the inventory stops at the first item that resists) |
 | Area | Radius 3 around Wortox | Shadow centers on its target; here the enemies come to Wortox |
 | Damage | 51 planar to each target (`wilson_attack * 1.5`, like Soul Decoy III's explosion), times Wortox's damage type bonus (Lunar Swindler's 1.1× vs shadow aligned) | Fires only when an enemy chooses to hit him, so a little above a Shadow Reaper splash (about 38 physical + 18 planar) |
+| Soul scaling | With Covetous Collector (`wortox_souljar_3`): times up to 1.25× at 100 held souls, jars included, linear below that (63.75 at 100 souls). The same rule and tuning values vanilla uses for Soul Pierce and Soul Decoy thorns and explosion | The burst is soul damage like the Decoy III explosion it matches, and it gives Lunar a reason to take the Soul Jar branch |
 | Targets | Shadow's splash rules: `_combat`, not `INLIMBO`, `playerghost`, `FX`, `NOCLICK`, `DECOR`, `notarget`, `companion`, `decoy`; also not `player` or `wall` unless PvP is on; never allies or dead targets | Same behavior as Shadow, including nearby neutral mobs |
 | Non-combat blocks | The burst fires on them too (quake and hail debris, cave-ins, traps, rock trees: Klei's `LunarResists`) | It costs the same echo, and filtering needs a copy of Klei's list. Like any burst, it can hit neutral mobs standing next to Wortox |
 | Lines | Only on a blocked hit whose burst hits something (never when a Soul Echo simply runs out): 10% chance, at most once per 60 s, Wortox says one of five rhymes | Flavor without spam: each block needs a Soul Hop's echo, so even hopping nonstop in a fight he speaks at most once a minute, usually less |
@@ -29,6 +30,7 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 |---|---|---|
 | `lunar_burst` | on / off (off: no burst, burst lines or description change; the Shadow Harvester lines have their own option) | on |
 | `lunar_burst_damage` | 34 / 51 / 68 (1×, 1.5×, 2× `wilson_attack`) | 51 |
+| `lunar_burst_souls` | on / off (off: flat burst damage) | on |
 | `lunar_burst_quips` | on / off | on |
 | `scythe_wortox_lines` | on / off | on |
 

@@ -25,6 +25,7 @@ local now = 0
 
 TheNet = { GetPVPEnabled = function() return pvp end }
 GetTime = function() return now end
+TUNING = { SKILLS = { WORTOX = { SOUL_DAMAGE_MAX_SOULS = 100, SOUL_DAMAGE_SOULS_BONUS_MULT = 1.25 } } }
 TheSim = {
     FindEntities = function(_, x, y, z, radius, must, cant)
         local found = {}
@@ -245,6 +246,27 @@ test("a block on either Brightshade item fires the burst", function()
         item.listeners.damageresisted(item, {})
         eq(#enemy.hits, 1, prefab .. " hits"); eq(enemy.hits[1].planar, 68, prefab .. " damage")
         eq(#w.said, 0, prefab .. " quips off")
+    end
+end)
+
+test("Covetous Collector scales the burst with held souls, up to 1.25x at 100", function()
+    local cases = {
+        { skill = false, souls = 100, option = true, want = 51 },
+        { skill = true, souls = 0, option = true, want = 51 },
+        { skill = true, souls = 40, option = true, want = 51 * 1.1 },
+        { skill = true, souls = 100, option = true, want = 63.75 },
+        { skill = true, souls = 250, option = true, want = 63.75 },
+        { skill = true, souls = 100, option = false, want = 51 },
+    }
+    for i, c in ipairs(cases) do
+        local reg = load_modmain({ lunar_burst = true, lunar_burst_damage = 51, lunar_burst_quips = false, lunar_burst_souls = c.option })
+        local w = wortox()
+        w.soulcount = c.souls
+        w.components.skilltreeupdater = { IsActivated = function(_, s) return c.skill and s == "wortox_souljar_3" end }
+        local enemy = entity({ x = 1 })
+        local item = brightshade(reg, "armor_lunarplant", w)
+        item.listeners.damageresisted(item, {})
+        eq(string.format("%.4f", enemy.hits[1].planar), string.format("%.4f", c.want), "case " .. i)
     end
 end)
 

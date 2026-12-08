@@ -5,6 +5,7 @@ local BURST = GetModConfigData("lunar_burst")
 local DAMAGE = GetModConfigData("lunar_burst_damage")
 local QUIPS = GetModConfigData("lunar_burst_quips")
 local SCYTHE_LINES = GetModConfigData("scythe_wortox_lines")
+local SOUL_SCALING = GetModConfigData("lunar_burst_souls")
 
 local Strings = AllStrings[GLOBAL.LOC.GetLocaleCode()] or AllStrings.en
 
@@ -61,7 +62,8 @@ local function OnResisted(item)
     if owner == nil or not owner:IsValid() then
         return
     end
-    if Burst.DoBurst(owner, DAMAGE) > 0 and QUIPS then
+    local damage = SOUL_SCALING and Burst.SoulScaledDamage(owner, DAMAGE) or DAMAGE
+    if Burst.DoBurst(owner, damage) > 0 and QUIPS then
         Burst.TryQuip(owner, Strings.QUIPS)
     end
 end
