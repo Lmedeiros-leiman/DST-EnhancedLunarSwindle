@@ -9,5 +9,5 @@ Rules: written from scratch (no code copied from other mods), changes vanilla be
 | To | Run |
 |---|---|
 | Test | `lua5.1 tests/run.lua` |
-| Build an upload | `tools/pack.sh`, upload `build/enhanced-lunar-swindle/`, then `tools/pack.sh --record test` (or `live`) |
+| Build an upload | `tools/pack.sh`, upload `build/enhanced-lunar-swindle/` with `preview.png` as the Workshop preview, then `tools/pack.sh --record test` (or `live`) |
 | Check uploads against Steam | `tools/status.sh` |
