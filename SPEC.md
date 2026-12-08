@@ -34,7 +34,7 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 
 ### Languages
 
-English, with Portuguese (`pt`) for the description and lines. Other locales get English. The description and the Shadow Reaper's lines follow the client's language. The burst lines are spoken by the server, so they follow the server's language, like vanilla character speech.
+English, Portuguese (`pt`), Spanish (`es`, also used for Latin American `mex`), Simplified Chinese (`zh`, also `zhr`), Traditional Chinese (`zht`) and Russian (`ru`). Other locales get English. The descriptions start from Klei's own translation of the vanilla text. The description and the Shadow Reaper's lines follow the client's language. Wortox's lines are spoken by the server, so they follow the server's language, like vanilla character speech.
 
 ## Lines on Shadow Harvester
 

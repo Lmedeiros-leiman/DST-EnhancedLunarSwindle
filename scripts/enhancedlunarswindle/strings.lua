@@ -1,6 +1,7 @@
 -- Text by locale code (LOC.GetLocaleCode()); en is the fallback.
 -- Every language has the same number of lines in each list.
-return {
+-- Descriptions are Klei's own translation of the vanilla text, with the burst added.
+local S = {
     en = {
         -- Vanilla's Lunar Swindler text, with the burst added the way Shadow
         -- Harvester's text describes its splash.
@@ -44,4 +45,85 @@ return {
             "Corte todosssss, {mortal}!",
         },
     },
+    es = {
+        LUNAR_DESC = "El fundador críptico premiará tu curiosidad mostrándote el poder de llevar un casco de sombrabrillante o una armadura de sombrabrillante. Las almas que esperan a ser liberadas en un eco del alma absorben el daño recibido, estallan contra los enemigos cercanos y hacen que se acabe el temporizador.",
+        QUIPS = {
+            "¿Me pegaste a mí? ¡Pues toma, así!",
+            "Un engaño, un cambio, ¡y te llevas el daño!",
+            "¡Ji, ji! ¡La luna devuelve el golpe!",
+            "¡Devuelto al remitente, con brillo reluciente!",
+            "¡Para mí la ganancia, para ti la desgracia!",
+        },
+        SHADOW_QUIPS = {
+            "¡Un alma gastada, y la horda segada!",
+            "¡Ji, ji! ¡Dos por el precio de uno!",
+            "¡Tris, tras, la sombra va detrás!",
+        },
+        SCYTHE = {
+            "¡Gasssta el alma, essssparce el dolor!",
+            "¡Córtalosss a todosss, {mortal}!",
+        },
+    },
+    zh = {
+        LUNAR_DESC = "神秘创始人会向你展示戴上亮茄头盔或亮茄盔甲的力量，来奖励你的好奇心。在灵魂回声中等待释放的灵魂会吸收袭来的伤害、向附近的敌人迸发，并使计时器失效。",
+        QUIPS = {
+            "敢打我？这下轮到你！",
+            "偷梁换柱，叫你倒地不起！",
+            "哼！月亮也会还手！",
+            "原物奉还，月光灿灿！",
+            "好处归我，苦头归你！",
+        },
+        SHADOW_QUIPS = {
+            "花一个灵魂，倒一大群！",
+            "哼！买一送一！",
+            "咔嚓咔嚓，暗影开花！",
+        },
+        SCYTHE = {
+            "花掉灵魂，xxxxx散播痛苦！",
+            "把他们全都xxxxx砍了，{mortal}！",
+        },
+    },
+    zht = {
+        LUNAR_DESC = "神秘創始人會向你展示戴上亮茄頭盔或亮茄盔甲的力量，來獎勵你的好奇心。在靈魂回聲中等待釋放的靈魂會吸收襲來的傷害、向附近的敵人迸發，並使計時器失效。",
+        QUIPS = {
+            "敢打我？這下輪到你！",
+            "偷樑換柱，叫你倒地不起！",
+            "哼！月亮也會還手！",
+            "原物奉還，月光燦燦！",
+            "好處歸我，苦頭歸你！",
+        },
+        SHADOW_QUIPS = {
+            "花一個靈魂，倒一大群！",
+            "哼！買一送一！",
+            "咔嚓咔嚓，暗影開花！",
+        },
+        SCYTHE = {
+            "花掉靈魂，xxxxx散播痛苦！",
+            "把他們全都xxxxx砍了，{mortal}！",
+        },
+    },
+    ru = {
+        LUNAR_DESC = "Таинственный изобретатель вознаградит ваше любопытство и наделит вас могуществом при ношении мракосветного шлема или брони. Души, ждущие освобождения, пока звучит эхо души, поглотят наносимый вам урон и обрушатся на врагов поблизости, но таймер обнулится.",
+        QUIPS = {
+            "Ударил меня? Получай от меня!",
+            "Хитрость, подмена, и враг на коленях!",
+            "Хо-хо! Луна даёт сдачи!",
+            "Возврат отправителю, с лунным сиянием!",
+            "Мне барыш, тебе шиш!",
+        },
+        SHADOW_QUIPS = {
+            "Душа одна, а жатва полна!",
+            "Хо-хо! Два по цене одного!",
+            "Чик-чик, и тени в крик!",
+        },
+        SCYTHE = {
+            "Трать душу, с-с-сей боль!",
+            "Режь их вс-с-сех, {mortal}!",
+        },
+    },
 }
+
+S.mex = S.es   -- Latin American Spanish
+S.zhr = S.zh   -- Simplified Chinese (WeGame/Rail build)
+
+return S
