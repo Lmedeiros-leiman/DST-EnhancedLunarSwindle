@@ -18,7 +18,9 @@ for channel in test live; do
         IFS='|' read -r at _ ver commit _ <<< "$last"
         at=${at// /} ver=${ver// /} commit=${commit// /}
         echo "$channel ($id): $ver at $commit, recorded $at"
-        if [[ $ver == "$version" ]] && ! git diff --quiet "$commit" HEAD -- modinfo.lua modmain.lua scripts 2>/dev/null; then
+        if ! git cat-file -e "$commit^{commit}" 2>/dev/null; then
+            echo "  commit $commit isn't in this clone (fetch it to check for an unbumped version)"
+        elif [[ $ver == "$version" ]] && ! git diff --quiet "$commit" HEAD -- modinfo.lua modmain.lua scripts; then
             echo "  shipped files changed since $commit but the version is still $ver: bump it before the next upload"
         fi
     fi

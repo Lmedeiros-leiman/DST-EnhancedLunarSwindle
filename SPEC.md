@@ -55,7 +55,7 @@ None. The mod depends only on the vanilla game.
 
 ## Tests
 
-`lua5.1 tests/run.lua` runs the burst and `modmain.lua` against stubs of the game pieces they touch: range, target rules with and without PvP, the damage type bonus, the quip chance and cooldown, both Brightshade items, the options, and the description in English, Portuguese and an unknown locale.
+`lua5.1 tests/run.lua` runs the burst and `modmain.lua` against stubs of the game pieces they touch: range, target rules with and without PvP, the damage type bonus, soul scaling with Covetous Collector, the quip chance and cooldown, the Shadow Harvester lines (who speaks, chance, cooldown), both Brightshade items, every option, equal line counts per language, and the description in English, Portuguese and an unknown locale.
 
 ## Releases
 
