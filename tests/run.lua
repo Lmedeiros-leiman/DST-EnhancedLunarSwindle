@@ -193,7 +193,7 @@ local function scythe(reg)
     return inst, splashes, said
 end
 
-test("Shadow Harvester splash: 10% chance, 60 s cooldown, Wortox or the scythe speaks", function()
+test("Shadow Harvester splash: 10% chance, 60 s cooldown, one of five lines from Wortox or the scythe", function()
     local reg = load_modmain({ scythe_wortox_lines = true }, "pt")
     local pt = require("enhancedlunarswindle/strings").pt
     eq(reg.talk.wortox, pt.SCYTHE, "scythe list added in the client's language")
@@ -205,16 +205,16 @@ test("Shadow Harvester splash: 10% chance, 60 s cooldown, Wortox or the scythe s
     rolls = { 0.1 }
     inst:DoShadowAoE(w, "t1")
     eq(#said + #w.said, 0, "roll 0.1 stays quiet")
-    rolls = { 0.09, 0.49, 2 }
+    rolls = { 0.09, 2 }
     inst:DoShadowAoE(w, "t2")
-    eq(w.said[1], pt.SHADOW_QUIPS[2], "speaker roll 0.49: Wortox")
-    now = 59.9; rolls = { 0, 0 }
+    eq(w.said[1], pt.SHADOW_QUIPS[2], "pick 2 of 5: Wortox's second line")
+    now = 59.9; rolls = { 0, 1 }
     inst:DoShadowAoE(w, "t3")
     eq(#said + #w.said, 1, "inside the cooldown")
-    now = 60; rolls = { 0.09, 0.5 }
+    now = 60; rolls = { 0.09, 4 }
     inst:DoShadowAoE(w, "t4")
     math.random = real_random
-    eq(said[1], reg.talk.wortox, "speaker roll 0.5: the scythe")
+    eq(said[1], reg.talk.wortox, "pick 4 of 5: the scythe")
     eq(#w.said, 1, "Wortox spoke once")
     eq(#splashes, 4, "vanilla splash runs every time")
     eq(splashes[4], "t4", "target passed through")
@@ -253,13 +253,13 @@ test("burst off: nothing registered, vanilla description", function()
     eq(reg.skill.desc, "vanilla", "desc")
 end)
 
-test("description names the configured damage, in the client's language", function()
+test("description adds the burst, in the client's language", function()
     local en = load_modmain(ON, "en")
-    assert(en.skill.desc:find("deals 51 planar damage", 1, true), en.skill.desc)
-    local pt = load_modmain({ lunar_burst = true, lunar_burst_damage = 34, lunar_burst_quips = true }, "pt")
-    assert(pt.skill.desc:find("causa 34 de dano planar", 1, true), pt.skill.desc)
+    assert(en.skill.desc:find("burst out at close enemies", 1, true), en.skill.desc)
+    local pt = load_modmain(ON, "pt")
+    assert(pt.skill.desc:find("explodirão contra inimigos próximos", 1, true), pt.skill.desc)
     local fr = load_modmain(ON, "fr")
-    assert(fr.skill.desc:find("deals 51 planar damage", 1, true), "unknown locale falls back to English")
+    eq(fr.skill.desc, en.skill.desc, "unknown locale falls back to English")
 end)
 
 test("no quip when the burst hits nothing", function()

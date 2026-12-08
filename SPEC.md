@@ -21,7 +21,7 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 | Targets | Shadow's splash rules: `_combat`, not `INLIMBO`, `playerghost`, `FX`, `NOCLICK`, `DECOR`, `notarget`, `companion`, `decoy`; also not `player` or `wall` unless PvP is on; never allies or dead targets | Same behavior as Shadow, including nearby neutral mobs |
 | Non-combat blocks | The burst fires on them too (quake and hail debris, cave-ins, traps, rock trees: Klei's `LunarResists`) | It costs the same echo, and filtering needs a copy of Klei's list. Like any burst, it can hit neutral mobs standing next to Wortox |
 | Lines | Only on a blocked hit whose burst hits something (never when a Soul Echo simply runs out): 10% chance, at most once per 60 s, Wortox says one of five rhymes | Flavor without spam: each block needs a Soul Hop's echo, so even hopping nonstop in a fight he speaks at most once a minute, usually less |
-| Skill text | The Lunar Swindler description gains the burst and its damage | Patched on the skill definition after the game starts, so translations of other skills stay intact |
+| Skill text | Vanilla's Lunar Swindler description plus "and burst out at close enemies", phrased like Shadow Harvester's, with no numbers | Patched on the skill definition after the game starts, so translations of other skills stay intact |
 
 ### Options
 
@@ -38,7 +38,7 @@ English, with Portuguese (`pt`) for the description and lines. Other locales get
 
 ## Lines on Shadow Harvester
 
-The Lunar side speaks when a block bursts; the Shadow side gets the same. When Shadow Harvester spends a Soul Echo on a Shadow Reaper splash, with the same 10% chance and 60 s cooldown as the burst lines, either Wortox says one of five shadow rhymes or the scythe (which already talks to a shadow-aligned wielder in vanilla) says one of six lines, half the time each. The scythe speaks through vanilla's `SayRandomLine`, so its next idle line is pushed back 30 s. Vanilla's idle and harvest lines are unchanged. Wortox's rhymes follow the server's language, the scythe's the client's.
+The Lunar side speaks when a block bursts; the Shadow side gets the same. When Shadow Harvester spends a Soul Echo on a Shadow Reaper splash, with the same 10% chance and 60 s cooldown as the burst lines, one of five lines is said: three by Wortox, two by the scythe (which already talks to a shadow-aligned wielder in vanilla). The scythe speaks through vanilla's `SayRandomLine`, so its next idle line is pushed back 30 s. Vanilla's idle and harvest lines are unchanged. Wortox's rhymes follow the server's language, the scythe's the client's.
 
 The scythe networks only a list and line number, and each client looks the text up in its own `STRINGS.VOIDCLOTH_SCYTHE_TALK`, so the mod adds the list on the server and every client before prefabs load, with the same number of lines in each language.
 

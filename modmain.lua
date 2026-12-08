@@ -10,10 +10,10 @@ local Strings = AllStrings[GLOBAL.LOC.GetLocaleCode()] or AllStrings.en
 
 -- Shadow Harvester spends a Soul Echo on each Shadow Reaper hit that splashes
 -- (DoShadowAoE in voidcloth_scythe.lua). Then, with the same chance and
--- cooldown as the burst lines, either Wortox says one of his shadow rhymes or
--- the scythe (which already talks to a shadow-aligned wielder in vanilla) says
--- one of its lines, half the time each. The scythe speaks through its own
--- SayRandomLine, which also pushes back its next idle line by 30 s.
+-- cooldown as the burst lines, one of five lines is said: Wortox's shadow
+-- rhymes, or the scythe's own (it already talks to a shadow-aligned wielder in
+-- vanilla). The scythe speaks through its SayRandomLine, which also pushes
+-- back its next idle line by 30 s.
 --
 -- The scythe sends only a list number and a line number; each client looks
 -- the text up in its own STRINGS.VOIDCLOTH_SCYTHE_TALK, numbered in pairs()
@@ -33,8 +33,9 @@ if SCYTHE_LINES then
         inst.DoShadowAoE = function(inst, attacker, target)
             DoShadowAoE(inst, attacker, target)
             if attacker:IsValid() and Burst.QuipReady(attacker) then
-                if attacker.components.talker ~= nil and math.random() < 0.5 then
-                    Burst.SayLine(attacker, Strings.SHADOW_QUIPS)
+                local pick = math.random(#Strings.SHADOW_QUIPS + #Strings.SCYTHE)
+                if pick <= #Strings.SHADOW_QUIPS and attacker.components.talker ~= nil then
+                    attacker.components.talker:Say(Strings.SHADOW_QUIPS[pick])
                 else
                     inst:SayRandomLine(talk.wortox, attacker)
                 end
@@ -80,7 +81,7 @@ end
 -- - Requiring skilltree_defs (or anything that requires it, such as the
 --   skilltreebuilder widget) from modmain would build every character's tree
 --   before that translation and leave all of them untranslated.
-local lunar_desc = string.format(Strings.LUNAR_DESC, DAMAGE)
+local lunar_desc = Strings.LUNAR_DESC
 AddGamePostInit(function()
     local defs = require("prefabs/skilltree_defs").SKILLTREE_DEFS
     local skill = defs.wortox ~= nil and defs.wortox.wortox_allegiance_lunar or nil
