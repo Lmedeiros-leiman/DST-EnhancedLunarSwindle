@@ -231,6 +231,7 @@ test("every language has as many lines as English", function()
     for code, s in pairs(all) do
         eq(#s.SCYTHE, #all.en.SCYTHE, code .. " scythe lines")
         eq(#s.QUIPS, #all.en.QUIPS, code .. " quips")
+        eq(#s.SHADOW_QUIPS, #all.en.SHADOW_QUIPS, code .. " shadow quips")
     end
 end)
 
