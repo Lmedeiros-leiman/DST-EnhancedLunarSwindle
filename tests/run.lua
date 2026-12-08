@@ -154,13 +154,14 @@ end)
 local function load_modmain(config, locale)
     reset()
     local reg = { prefabs = {}, gamepostinit = {} }
+    reg.talk = { overtime = { "o" }, onharvest = { "h" }, lucy = { "l" } }
     local lunar_skill = { desc = "vanilla" }
     package.loaded["prefabs/skilltree_defs"] = { SKILLTREE_DEFS = { wortox = { wortox_allegiance_lunar = lunar_skill } } }
     local env = setmetatable({
         GetModConfigData = function(k) return config[k] end,
         AddPrefabPostInit = function(p, fn) reg.prefabs[p] = fn end,
         AddGamePostInit = function(fn) reg.gamepostinit[#reg.gamepostinit + 1] = fn end,
-        GLOBAL = { LOC = { GetLocaleCode = function() return locale or "en" end }, TheWorld = { ismastersim = true } },
+        GLOBAL = { LOC = { GetLocaleCode = function() return locale or "en" end }, TheWorld = { ismastersim = true }, STRINGS = { VOIDCLOTH_SCYTHE_TALK = reg.talk } },
     }, { __index = _G })
     local chunk = assert(loadfile("modmain.lua"))
     setfenv(chunk, env)
@@ -179,6 +180,48 @@ local function brightshade(reg, prefab, owner)
     reg.prefabs[prefab](item)
     return item
 end
+
+-- A Shadow Reaper set up by the mod's postinit; returns it and the lists the
+-- vanilla SayRandomLine was called with.
+local function scythe(reg)
+    local said = {}
+    local inst = { SayRandomLine = function(_, list) said[#said + 1] = list end }
+    reg.prefabs.voidcloth_scythe(inst)
+    return inst, said
+end
+
+test("Shadow Reaper: Wortox gets his own lines 30% of the time, only in place of overtime lines", function()
+    local reg = load_modmain({ scythe_wortox_lines = true }, "pt")
+    eq(reg.talk.wortox, require("enhancedlunarswindle/strings").pt.SCYTHE, "list added in the client's language")
+    local inst, said = scythe(reg)
+    local w, woodie = { prefab = "wortox" }, { prefab = "woodie" }
+    local real_random = math.random
+    math.random = function() return 0.29 end
+    inst:SayRandomLine(reg.talk.overtime, w)
+    inst:SayRandomLine(reg.talk.onharvest, w)
+    inst:SayRandomLine(reg.talk.overtime, woodie)
+    math.random = function() return 0.3 end
+    inst:SayRandomLine(reg.talk.overtime, w)
+    math.random = real_random
+    eq(said[1], reg.talk.wortox, "wortox, roll 0.29")
+    eq(said[2], reg.talk.onharvest, "harvest lines stay")
+    eq(said[3], reg.talk.overtime, "other characters")
+    eq(said[4], reg.talk.overtime, "wortox, roll 0.3")
+end)
+
+test("Shadow Reaper lines off: no new list, no hook", function()
+    local reg = load_modmain({ scythe_wortox_lines = false })
+    eq(reg.talk.wortox, nil, "list")
+    eq(reg.prefabs.voidcloth_scythe, nil, "hook")
+end)
+
+test("every language has as many lines as English", function()
+    local all = require("enhancedlunarswindle/strings")
+    for code, s in pairs(all) do
+        eq(#s.SCYTHE, #all.en.SCYTHE, code .. " scythe lines")
+        eq(#s.QUIPS, #all.en.QUIPS, code .. " quips")
+    end
+end)
 
 test("a block on either Brightshade item fires the burst", function()
     for _, prefab in ipairs({ "armor_lunarplant", "lunarplanthat" }) do

@@ -30,10 +30,17 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 | `lunar_burst` | on / off (off: the mod changes nothing) | on |
 | `lunar_burst_damage` | 34 / 51 / 68 (1×, 1.5×, 2× `wilson_attack`) | 51 |
 | `lunar_burst_quips` | on / off | on |
+| `scythe_wortox_lines` | on / off | on |
 
 ### Languages
 
-English, with Portuguese (`pt`) for the description and lines. Other locales get English. The description follows the client's language. The lines are spoken by the server, so they follow the server's language, like vanilla character speech.
+English, with Portuguese (`pt`) for the description and lines. Other locales get English. The description and the Shadow Reaper's lines follow the client's language. The burst lines are spoken by the server, so they follow the server's language, like vanilla character speech.
+
+## Shadow Reaper lines for Wortox
+
+Vanilla's Shadow Reaper talks to a shadow-aligned wielder: an idle line every 30 s, harvest lines when it reaps, and for Woodie a Lucy line in place of the idle line 30% of the time. The mod gives Wortox the same treatment: 30% of his idle lines come from six of his own. Harvest lines and other characters are unchanged, and the scythe talks no more often than before.
+
+The scythe networks only a list and line number, and each client looks the text up in its own `STRINGS.VOIDCLOTH_SCYTHE_TALK`, so the mod adds the list on the server and every client before prefabs load, with the same number of lines in each language.
 
 ## Later (off by default when they come)
 
