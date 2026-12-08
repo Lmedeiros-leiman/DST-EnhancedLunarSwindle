@@ -19,7 +19,7 @@ Every hit Lunar Swindler blocks releases a burst around Wortox.
 | Area | Radius 3 around Wortox | Shadow centers on its target; here the enemies come to Wortox |
 | Damage | 51 planar to each target (`wilson_attack * 1.5`, like Soul Decoy III's explosion), times Wortox's damage type bonus (Lunar Swindler's 1.1× vs shadow aligned) | Fires only when an enemy chooses to hit him, so a little above a Shadow Reaper splash (about 38 physical + 18 planar) |
 | Targets | Shadow's splash rules: `_combat`, not `INLIMBO`, `playerghost`, `FX`, `NOCLICK`, `DECOR`, `notarget`, `companion`, `decoy`; also not `player` or `wall` unless PvP is on; never allies or dead targets | Same behavior as Shadow, including nearby neutral mobs |
-| Non-combat blocks | The burst fires on them too (quake and hail debris, cave-ins, traps, rock trees: Klei's `LunarResists`) | Harmless, costs the same echo, and filtering needs a copy of Klei's list |
+| Non-combat blocks | The burst fires on them too (quake and hail debris, cave-ins, traps, rock trees: Klei's `LunarResists`) | It costs the same echo, and filtering needs a copy of Klei's list. Like any burst, it can hit neutral mobs standing next to Wortox |
 | Lines | When the burst hits something: 25% chance, at most once per 30 s, Wortox says one of five rhymes | Flavor without spam |
 | Skill text | The Lunar Swindler description gains the burst and its damage | Patched on the skill definition after the game starts, so translations of other skills stay intact |
 

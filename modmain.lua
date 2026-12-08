@@ -17,8 +17,8 @@ end
 --
 -- That block also stops non-combat damage: quake and lunar hail debris,
 -- cave-ins, traps and falling rock trees (LunarResists in skilltree_wortox.lua).
--- The burst fires on those too, on purpose: it costs the same Soul Echo, it's
--- harmless, and filtering would mean keeping a copy of Klei's resist list.
+-- The burst fires on those too, on purpose: it costs the same Soul Echo, and
+-- filtering would mean keeping a copy of Klei's resist list.
 local function OnResisted(item)
     local owner = item.components.inventoryitem ~= nil and item.components.inventoryitem.owner or nil
     if owner == nil or not owner:IsValid() then
