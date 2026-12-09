@@ -20,7 +20,7 @@ for channel in test live; do
         echo "$channel ($id): $ver at $commit, recorded $at"
         if ! git cat-file -e "$commit^{commit}" 2>/dev/null; then
             echo "  commit $commit isn't in this clone (fetch it to check for an unbumped version)"
-        elif [[ $ver == "$version" ]] && ! git diff --quiet "$commit" -- modinfo.lua modmain.lua scripts; then
+        elif [[ $ver == "$version" ]] && ! git diff --quiet "$commit" -- modinfo.lua modmain.lua scripts modicon.tex modicon.xml; then
             echo "  shipped files changed since $commit but the version is still $ver: bump it before the next upload"; bad=1
         fi
     fi
