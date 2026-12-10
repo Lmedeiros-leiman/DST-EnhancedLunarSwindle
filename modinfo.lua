@@ -1,7 +1,7 @@
 name = "Enhanced Lunar Swindle"
 description = "Wortox's Lunar Swindler affinity releases a lunar burst whenever it blocks a hit, dealing planar damage to nearby enemies. Shadow Harvester's AOE now has a Lunar counterpart."
 author = "Frytura"
-version = "0.1.0"
+version = "0.1.1"
 
 api_version = 10
 dst_compatible = true
