@@ -3,3 +3,4 @@
 #
 # uploaded (UTC)       | channel | version | commit  | workshop id
 2026-12-08T22:16:02Z | live    | 0.1.0   | a6a497b | 3853131384
+2026-12-10T12:43:18Z | live    | 0.1.1   | 8d533f5 | 3853131384
